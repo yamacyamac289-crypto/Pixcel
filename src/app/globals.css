@@ -1,0 +1,19 @@
+/* هذا السطر سيقوم بتحميل Tailwind مباشرة من الإنترنت كحل طوارئ ليعيد التصميم فوراً */
+@import url('https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css');
+
+:root {
+  --primary: #0044ff;
+}
+
+body {
+  direction: rtl; /* دعم اللغة العربية */
+  text-align: right;
+  background-color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+/* تنسيقات ثابتة لضمان عمل الهيدر والفوتر */
+header { background-color: var(--primary); color: rgb(66, 164, 225); padding: 1rem; }
+main { padding: 2rem; min-height: 80vh; }
+footer { background-color: #22386b; color: #ebf0f8; padding: 1.5rem; text-align: center; }
