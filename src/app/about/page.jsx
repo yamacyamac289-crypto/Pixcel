@@ -19,7 +19,7 @@ export default function AboutPage() {
         </div>
         <div className="flex items-center justify-between pb-4">
           <span className="text-lg font-semibold text-slate-500">اسم المشروع</span>
-          <span className="text-xl font-bold text-blue-600">نظرة تاريخية على الجرافيك ومبادئ التصميم </span>
+          <span className="text-xl font-bold text-blue-600"> تاريخ الجرافيك ومبادئ التصميم </span>
         </div>
       </div>
     </div>

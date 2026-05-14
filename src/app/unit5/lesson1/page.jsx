@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-// ------------------------- بيانات الاختبار (نفس السابق) -------------------------
+// ------------------------- بيانات الاختبار (30 سؤال مع الإجابات) -------------------------
 const quizQuestions = [
   { id: 1, question: "ما هو النظام اللوني المستخدم في شاشات العرض الرقمية؟", options: ["CMYK", "RGB", "Grayscale", "Pantone"], answer: "RGB" },
   { id: 2, question: "أي برنامج مما يلي يفضل استخدامه لتصميم الشعارات (Logo Design)؟", options: ["Photoshop", "InDesign", "Illustrator", "Premiere"], answer: "Illustrator" },
@@ -35,293 +35,291 @@ const quizQuestions = [
   { id: 30, question: "ما هو الهدف الأساسي من التصميم الجرافيكي؟", options: ["التسلية فقط", "إيصال رسالة أو معلومة بصرية", "إضاعة الوقت", "استهلاك الحبر"], answer: "إيصال رسالة أو معلومة بصرية" },
 ];
 
-// ------------------------- الأنشطة التعليمية التفاعلية (الجديدة) -------------------------
+// ------------------------- الأنشطة التعليمية الجديدة -------------------------
 
-// 1. نشاط "وصل" (مطابقة الأزواج)
-const matchPairs = [
-  { term: "RGB", definition: "نظام ألوان ضوئي (أحمر، أخضر، أزرق) يستخدم في الشاشات." },
-  { term: "CMYK", definition: "نظام ألوان للطباعة (سماوي، أرجواني، أصفر، أسود)." },
-  { term: "UI", definition: "واجهة المستخدم – كل ما يراه ويتفاعل معه المستخدم." },
-  { term: "UX", definition: "تجربة المستخدم – شعور المستخدم أثناء الاستخدام." },
-  { term: "Vector", definition: "رسومات متجهة تعتمد على المعادلات الرياضية – تتكبير دون فقدان الجودة." },
+// لعبة 1: بازل ترتيب كلمات
+const wordPuzzle = {
+  question: "رتب الكلمات لتكوين جملة صحيحة عن التصميم الجرافيكي:",
+  words: ["هو", "فن", "التواصل", "البصري", "التصميم", "الجرافيكي", "لحل", "المشكلات"],
+  correct: "التصميم الجرافيكي هو فن التواصل البصري لحل المشكلات",
+};
+
+// لعبة 2: لعبة الذاكرة (مطابقة المصطلحات مع التعريفات)
+const memoryCards = [
+  { id: 1, type: "term", text: "RGB" },
+  { id: 2, type: "term", text: "CMYK" },
+  { id: 3, type: "term", text: "UI" },
+  { id: 4, type: "term", text: "UX" },
+  { id: 5, type: "term", text: "Vector" },
+  { id: 6, type: "definition", text: "نظام ألوان الشاشات" },
+  { id: 7, type: "definition", text: "نظام ألوان الطباعة" },
+  { id: 8, type: "definition", text: "واجهة المستخدم" },
+  { id: 9, type: "definition", text: "تجربة المستخدم" },
+  { id: 10, type: "definition", text: "رسوم متجهة لا تتأثر بالتكبير" },
 ];
 
-// 2. نشاط "اختر" (أسئلة اختيار من متعدد عن الألوان)
-const multipleChoiceQuestions = [
-  {
-    text: "ما هي الألوان الأساسية في نظام RGB؟",
-    options: ["أحمر، أصفر، أزرق", "أحمر، أخضر، أزرق", "سماوي، أرجواني، أصفر", "أحمر، أخضر، بنفسجي"],
-    correct: "أحمر، أخضر، أزرق",
-  },
-  {
-    text: "ما هو اللون المكمل للون الأحمر في عجلة الألوان؟",
-    options: ["الأصفر", "الأخضر", "الأزرق", "السماوي"],
-    correct: "الأخضر",
-  },
-  {
-    text: "أي من هذه الأنظمة يمثل الألوان المتجاورة (المتشابهة)؟",
-    options: ["ألوان متقابلة في العجلة", "ألوان متجاورة بزاوية 30-60 درجة", "ثلاثة ألوان متساوية البعد", "لونان فقط"],
-    correct: "ألوان متجاورة بزاوية 30-60 درجة",
-  },
+// لعبة 3: تصنيف البرامج
+const programs = ["Photoshop", "Illustrator", "InDesign", "Premiere"];
+const categories = [
+  { id: "vector", name: "برامج الرسوم المتجهة", correct: ["Illustrator"] },
+  { id: "raster", name: "برامج تحرير الصور", correct: ["Photoshop"] },
+  { id: "layout", name: "برامج التنسيق والنشر", correct: ["InDesign"] },
+  { id: "video", name: "برامج تحرير الفيديو", correct: ["Premiere"] },
 ];
 
-// 3. نشاط صح/خطأ (مع شرح)
-const trueFalseQuestions = [
-  { text: "الألوان المتكاملة (المتممة) هي ألوان متقابلة في عجلة الألوان.", isTrue: true, explanation: "صحيح، مثل الأحمر والأخضر، الأصفر والبنفسجي." },
-  { text: "النظام اللوني الثلاثي (Triadic) يتكون من لونين متقابلين.", isTrue: false, explanation: "النظام الثلاثي يتكون من ثلاثة ألوان متساوية البعد على العجلة (مثل الأحمر، الأصفر، الأزرق)." },
-  { text: "نظام الألوان الأحادي (Monochromatic) يستخدم درجة لون واحدة فقط مع تدرجاتها.", isTrue: true, explanation: "نعم، يعتمد على لون أساسي واحد وظلاله ودرجاته." },
-];
-
-// 4. نشاط صور لأنظمة الألوان (يختار المستخدم اسم النظام المناسب للصورة)
-const colorSystems = [
-  { name: "ثلاثي (Triadic)", colors: ["#FF0000", "#00FF00", "#0000FF"], description: "ثلاثة ألوان متساوية البعد على العجلة" },
-  { name: "مكمل (Complementary)", colors: ["#FF0000", "#00FF00"], description: "لونان متقابلان على العجلة" },
-  { name: "متجاور (Analogous)", colors: ["#FF9800", "#FFEB3B", "#4CAF50"], description: "ألوان متجاورة على العجلة" },
-  { name: "أحادي (Monochromatic)", colors: ["#1E3A8A", "#3B82F6", "#93C5FD"], description: "تدرجات من لون واحد" },
-];
-
-// ------------------------- مكون الأنشطة الرئيسي -------------------------
+// ------------------------- مكون الأنشطة الجديد -------------------------
 function InteractiveActivities() {
-  // ---- نشاط الوصل ----
-  const [matchAnswers, setMatchAnswers] = useState({});
-  const [matchSubmitted, setMatchSubmitted] = useState(false);
-  const handleMatchSelect = (term, def) => {
-    if (matchSubmitted) return;
-    setMatchAnswers({ ...matchAnswers, [term]: def });
+  // ---- بازل ترتيب الكلمات ----
+  const [orderedWords, setOrderedWords] = useState([]);
+  const [puzzleFeedback, setPuzzleFeedback] = useState(null);
+
+  const availableWords = wordPuzzle.words.filter(
+    (w) => !orderedWords.includes(w)
+  );
+
+  const addWord = (word) => {
+    if (puzzleFeedback) return;
+    setOrderedWords([...orderedWords, word]);
   };
-  const matchScore = () => {
-    let correct = 0;
-    for (const pair of matchPairs) {
-      if (matchAnswers[pair.term] === pair.definition) correct++;
+  const removeLast = () => {
+    if (puzzleFeedback) return;
+    setOrderedWords(orderedWords.slice(0, -1));
+  };
+  const checkPuzzle = () => {
+    const userSentence = orderedWords.join(" ");
+    setPuzzleFeedback(userSentence === wordPuzzle.correct);
+  };
+  const resetPuzzle = () => {
+    setOrderedWords([]);
+    setPuzzleFeedback(null);
+  };
+
+  // ---- لعبة الذاكرة ----
+  const shuffle = (arr) => arr.sort(() => Math.random() - 0.5);
+  const [memoryGrid, setMemoryGrid] = useState(shuffle([...memoryCards]));
+  const [flipped, setFlipped] = useState([]);
+  const [matched, setMatched] = useState([]);
+
+  const handleFlip = (card) => {
+    if (flipped.length === 2 || matched.includes(card.id) || flipped.includes(card.id)) return;
+    const newFlipped = [...flipped, card.id];
+    setFlipped(newFlipped);
+    if (newFlipped.length === 2) {
+      const first = memoryCards.find((c) => c.id === newFlipped[0]);
+      const second = memoryCards.find((c) => c.id === newFlipped[1]);
+      const matchMap = {
+        "RGB": "نظام ألوان الشاشات",
+        "CMYK": "نظام ألوان الطباعة",
+        "UI": "واجهة المستخدم",
+        "UX": "تجربة المستخدم",
+        "Vector": "رسوم متجهة لا تتأثر بالتكبير",
+      };
+      const isMatch =
+        (first.type === "term" && second.type === "definition" && matchMap[first.text] === second.text) ||
+        (first.type === "definition" && second.type === "term" && matchMap[second.text] === first.text);
+      if (isMatch) {
+        setMatched([...matched, first.id, second.id]);
+      }
+      setTimeout(() => setFlipped([]), 800);
     }
-    return correct;
-  };
-  const resetMatch = () => {
-    setMatchAnswers({});
-    setMatchSubmitted(false);
   };
 
-  // ---- نشاط الاختيار من متعدد ----
-  const [mcAnswers, setMcAnswers] = useState({});
-  const [mcSubmitted, setMcSubmitted] = useState(false);
-  const handleMcSelect = (idx, selected) => {
-    if (mcSubmitted) return;
-    setMcAnswers({ ...mcAnswers, [idx]: selected });
-  };
-  const mcScore = () => {
-    let correct = 0;
-    multipleChoiceQuestions.forEach((q, idx) => {
-      if (mcAnswers[idx] === q.correct) correct++;
-    });
-    return correct;
-  };
-  const resetMc = () => {
-    setMcAnswers({});
-    setMcSubmitted(false);
+  const resetMemory = () => {
+    setMemoryGrid(shuffle([...memoryCards]));
+    setFlipped([]);
+    setMatched([]);
   };
 
-  // ---- نشاط صح/خطأ ----
-  const [tfAnswers, setTfAnswers] = useState({});
-  const [tfSubmitted, setTfSubmitted] = useState(false);
-  const handleTfAnswer = (idx, val) => {
-    if (tfSubmitted) return;
-    setTfAnswers({ ...tfAnswers, [idx]: val });
-  };
-  const tfScore = () => {
-    let correct = 0;
-    trueFalseQuestions.forEach((q, idx) => {
-      if (tfAnswers[idx] === q.isTrue) correct++;
-    });
-    return correct;
-  };
-  const resetTf = () => {
-    setTfAnswers({});
-    setTfSubmitted(false);
+  // ---- تصنيف البرامج ----
+  const [assigned, setAssigned] = useState({});
+  const [classifySubmitted, setClassifySubmitted] = useState(false);
+
+  const handleDrop = (program, categoryId) => {
+    if (classifySubmitted) return;
+    setAssigned({ ...assigned, [program]: categoryId });
   };
 
-  // ---- نشاط صور أنظمة الألوان ----
-  const [currentSystemIndex, setCurrentSystemIndex] = useState(0);
-  const [selectedSystemName, setSelectedSystemName] = useState("");
-  const [colorSystemFeedback, setColorSystemFeedback] = useState(null);
-  const checkSystemAnswer = () => {
-    const isCorrect = selectedSystemName === colorSystems[currentSystemIndex].name;
-    setColorSystemFeedback(isCorrect);
+  const checkClassification = () => setClassifySubmitted(true);
+  const resetClassification = () => {
+    setAssigned({});
+    setClassifySubmitted(false);
   };
-  const nextSystem = () => {
-    setCurrentSystemIndex((prev) => (prev + 1) % colorSystems.length);
-    setSelectedSystemName("");
-    setColorSystemFeedback(null);
-  };
+
+  const unassignedPrograms = programs.filter((p) => !assigned[p]);
 
   return (
     <div className="space-y-12">
-      {/* 1. نشاط الوصل */}
+      {/* 1. بازل ترتيب الكلمات */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h3 className="text-xl font-bold text-blue-900 mb-4 flex items-center gap-2">🔗 وصل المصطلح بتعريفه</h3>
-        <div className="space-y-5">
-          {matchPairs.map((pair, idx) => (
-            <div key={idx} className="flex flex-col sm:flex-row sm:items-center gap-3">
-              <span className="font-bold text-slate-800 w-32">{pair.term}</span>
-              <select
-                value={matchAnswers[pair.term] || ""}
-                onChange={(e) => handleMatchSelect(pair.term, e.target.value)}
-                disabled={matchSubmitted}
-                className="flex-1 p-2 border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-blue-300"
-              >
-                <option value="">-- اختر التعريف --</option>
-                {matchPairs.map((p, i) => (
-                  <option key={i} value={p.definition}>{p.definition}</option>
-                ))}
-              </select>
-            </div>
+        <h3 className="text-xl font-bold text-blue-900 mb-4">🧩 بازل ترتيب الكلمات</h3>
+        <p className="mb-4 text-slate-700">{wordPuzzle.question}</p>
+        <div className="mb-4 p-4 border-2 border-dashed border-slate-300 rounded-xl min-h-[60px] flex flex-wrap gap-2 items-center">
+          {orderedWords.length === 0 && (
+            <span className="text-slate-400">اضغط على الكلمات بالترتيب الصحيح...</span>
+          )}
+          {orderedWords.map((w, i) => (
+            <span key={i} className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-medium">
+              {w}
+            </span>
           ))}
         </div>
-        {!matchSubmitted ? (
-          <button onClick={() => setMatchSubmitted(true)} className="mt-6 bg-blue-600 text-white px-5 py-2 rounded-xl font-bold hover:bg-blue-700">تصحيح</button>
-        ) : (
-          <div className="mt-6">
-            <p className="text-lg font-bold">نتيجتك: {matchScore()} / {matchPairs.length}</p>
-            <button onClick={resetMatch} className="mt-3 bg-slate-200 text-slate-800 px-5 py-2 rounded-xl font-bold hover:bg-slate-300">إعادة المحاولة</button>
-          </div>
-        )}
-      </div>
-
-      {/* 2. نشاط اختر (اختيار من متعدد) */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h3 className="text-xl font-bold text-blue-900 mb-4 flex items-center gap-2">✅❓ اختر الإجابة الصحيحة</h3>
-        <div className="space-y-6">
-          {multipleChoiceQuestions.map((q, idx) => (
-            <div key={idx} className="border-b pb-4 last:border-0">
-              <p className="font-semibold mb-2">{q.text}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {q.options.map((opt, optIdx) => (
-                  <label key={optIdx} className="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50">
-                    <input
-                      type="radio"
-                      name={`mc-${idx}`}
-                      value={opt}
-                      checked={mcAnswers[idx] === opt}
-                      onChange={() => handleMcSelect(idx, opt)}
-                      disabled={mcSubmitted}
-                      className="w-4 h-4 text-blue-600"
-                    />
-                    <span>{opt}</span>
-                  </label>
-                ))}
-              </div>
-              {mcSubmitted && mcAnswers[idx] && (
-                <p className={`text-sm mt-2 ${mcAnswers[idx] === q.correct ? 'text-green-600' : 'text-red-600'}`}>
-                  {mcAnswers[idx] === q.correct ? "✓ صحيح" : `✗ خطأ، الإجابة الصحيحة: ${q.correct}`}
-                </p>
-              )}
-            </div>
+        <div className="flex flex-wrap gap-2 mb-4">
+          {availableWords.map((word) => (
+            <button
+              key={word}
+              onClick={() => addWord(word)}
+              disabled={!!puzzleFeedback}
+              className="bg-slate-100 px-4 py-2 rounded-full hover:bg-blue-50 transition"
+            >
+              {word}
+            </button>
           ))}
         </div>
-        {!mcSubmitted ? (
-          <button onClick={() => setMcSubmitted(true)} className="mt-6 bg-blue-600 text-white px-5 py-2 rounded-xl font-bold hover:bg-blue-700">تصحيح</button>
-        ) : (
-          <div className="mt-6">
-            <p className="text-lg font-bold">نتيجتك: {mcScore()} / {multipleChoiceQuestions.length}</p>
-            <button onClick={resetMc} className="mt-3 bg-slate-200 text-slate-800 px-5 py-2 rounded-xl font-bold hover:bg-slate-300">إعادة المحاولة</button>
-          </div>
-        )}
-      </div>
-
-      {/* 3. نشاط صح/خطأ */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h3 className="text-xl font-bold text-blue-900 mb-4 flex items-center gap-2">✅❌ صح أم خطأ؟</h3>
-        <div className="space-y-5">
-          {trueFalseQuestions.map((q, idx) => (
-            <div key={idx} className="border-b pb-3">
-              <p className="font-semibold mb-2">{q.text}</p>
-              <div className="flex gap-4">
-                <button onClick={() => handleTfAnswer(idx, true)} className={`px-4 py-1 rounded-full ${tfAnswers[idx] === true ? 'bg-green-600 text-white' : 'bg-slate-100'}`}>صح</button>
-                <button onClick={() => handleTfAnswer(idx, false)} className={`px-4 py-1 rounded-full ${tfAnswers[idx] === false ? 'bg-red-600 text-white' : 'bg-slate-100'}`}>خطأ</button>
-              </div>
-              {tfSubmitted && tfAnswers[idx] !== undefined && (
-                <p className={`text-sm mt-2 ${tfAnswers[idx] === q.isTrue ? 'text-green-600' : 'text-red-600'}`}>
-                  {tfAnswers[idx] === q.isTrue ? "✓ صحيح" : `✗ خطأ: ${q.explanation}`}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-        {!tfSubmitted ? (
-          <button onClick={() => setTfSubmitted(true)} className="mt-6 bg-blue-600 text-white px-5 py-2 rounded-xl font-bold hover:bg-blue-700">تصحيح</button>
-        ) : (
-          <div className="mt-6">
-            <p className="text-lg font-bold">نتيجتك: {tfScore()} / {trueFalseQuestions.length}</p>
-            <button onClick={resetTf} className="mt-3 bg-slate-200 text-slate-800 px-5 py-2 rounded-xl font-bold hover:bg-slate-300">إعادة المحاولة</button>
-          </div>
-        )}
-      </div>
-
-      {/* 4. نشاط صور لأنظمة الألوان */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h3 className="text-xl font-bold text-blue-900 mb-4 flex items-center gap-2">🎨 تعرف على نظام الألوان من الصورة</h3>
-        <div className="text-center">
-          <div className="flex justify-center gap-4 my-6 flex-wrap">
-            {colorSystems[currentSystemIndex].colors.map((color, i) => (
-              <div
-                key={i}
-                className="w-24 h-24 rounded-2xl shadow-md border-2 border-white"
-                style={{ backgroundColor: color }}
-              ></div>
-            ))}
-          </div>
-          <p className="text-slate-600 mb-3">{colorSystems[currentSystemIndex].description}</p>
-          <select
-            value={selectedSystemName}
-            onChange={(e) => setSelectedSystemName(e.target.value)}
-            className="border p-2 rounded-xl w-full max-w-xs mx-auto mb-4"
+        <div className="flex gap-3">
+          <button
+            onClick={checkPuzzle}
+            disabled={orderedWords.length < wordPuzzle.words.length || puzzleFeedback !== null}
+            className="bg-blue-600 text-white px-5 py-2 rounded-xl font-bold disabled:opacity-50"
           >
-            <option value="">-- اختر اسم النظام --</option>
-            {colorSystems.map((sys, i) => (
-              <option key={i} value={sys.name}>{sys.name}</option>
-            ))}
-          </select>
-          <div className="flex gap-3 justify-center">
-            <button onClick={checkSystemAnswer} className="bg-blue-600 text-white px-5 py-2 rounded-xl font-bold hover:bg-blue-700">تحقق</button>
-            <button onClick={nextSystem} className="bg-slate-200 text-slate-800 px-5 py-2 rounded-xl font-bold hover:bg-slate-300">نظام آخر ➡️</button>
-          </div>
-          {colorSystemFeedback !== null && (
-            <p className={`mt-4 text-lg font-bold ${colorSystemFeedback ? 'text-green-600' : 'text-red-600'}`}>
-              {colorSystemFeedback ? "✓ إجابة صحيحة!" : `✗ خطأ، النظام الصحيح هو ${colorSystems[currentSystemIndex].name}`}
-            </p>
+            تحقق
+          </button>
+          <button onClick={removeLast} disabled={orderedWords.length === 0} className="bg-red-100 text-red-600 px-5 py-2 rounded-xl font-bold">
+            تراجع
+          </button>
+          <button onClick={resetPuzzle} className="bg-slate-200 text-slate-800 px-5 py-2 rounded-xl font-bold">
+            إعادة
+          </button>
+        </div>
+        {puzzleFeedback !== null && (
+          <p className={`mt-4 text-lg font-bold ${puzzleFeedback ? 'text-green-600' : 'text-red-600'}`}>
+            {puzzleFeedback ? "✓ إجابة صحيحة! أحسنت." : "✗ خطأ، حاول مرة أخرى."}
+          </p>
+        )}
+      </div>
+
+      {/* 2. لعبة الذاكرة */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 className="text-xl font-bold text-blue-900 mb-4">🃏 لعبة الذاكرة (طابق المصطلح بالتعريف)</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+          {memoryGrid.map((card) => {
+            const isFlipped = flipped.includes(card.id) || matched.includes(card.id);
+            return (
+              <button
+                key={card.id}
+                onClick={() => handleFlip(card)}
+                className={`h-28 rounded-xl text-center p-2 font-medium transition-all ${
+                  isFlipped
+                    ? "bg-blue-600 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                } ${matched.includes(card.id) ? "opacity-70" : ""}`}
+              >
+                {isFlipped ? card.text : "؟"}
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex justify-between items-center">
+          <p className="text-slate-600">
+            المطابقات: {matched.length / 2} / {memoryCards.length / 2}
+          </p>
+          <button onClick={resetMemory} className="bg-slate-200 text-slate-800 px-5 py-2 rounded-xl font-bold">
+            إعادة
+          </button>
+        </div>
+      </div>
+
+      {/* 3. تصنيف البرامج */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 className="text-xl font-bold text-blue-900 mb-4">📂 صنف البرامج حسب وظيفتها</h3>
+        <div className="flex flex-wrap gap-2 mb-6">
+          {unassignedPrograms.map((prog) => (
+            <span key={prog} className="bg-blue-50 text-blue-800 px-3 py-1 rounded-full font-medium">
+              {prog}
+            </span>
+          ))}
+          {unassignedPrograms.length === 0 && !classifySubmitted && (
+            <span className="text-slate-400">تم تصنيف جميع البرامج</span>
           )}
         </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          {categories.map((cat) => (
+            <div
+              key={cat.id}
+              className="border-2 border-dashed border-slate-300 p-3 rounded-xl min-h-[80px]"
+              onClick={() => {
+                // اختر أول برنامج غير معين
+                if (!classifySubmitted && unassignedPrograms.length > 0) {
+                  handleDrop(unassignedPrograms[0], cat.id);
+                }
+              }}
+            >
+              <p className="font-bold text-slate-700 mb-2">{cat.name}</p>
+              <div className="flex flex-wrap gap-1">
+                {Object.entries(assigned)
+                  .filter(([_, catId]) => catId === cat.id)
+                  .map(([prog]) => (
+                    <span
+                      key={prog}
+                      className={`px-2 py-0.5 rounded-full text-sm ${
+                        classifySubmitted
+                          ? cat.correct.includes(prog)
+                            ? "bg-green-100 text-green-800"
+                            : "bg-red-100 text-red-800"
+                          : "bg-white border"
+                      }`}
+                    >
+                      {prog} {classifySubmitted && (cat.correct.includes(prog) ? "✓" : "✗")}
+                    </span>
+                  ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        {!classifySubmitted ? (
+          <button
+            onClick={checkClassification}
+            disabled={Object.keys(assigned).length < programs.length}
+            className="bg-blue-600 text-white px-5 py-2 rounded-xl font-bold disabled:opacity-50"
+          >
+            تصحيح التصنيف
+          </button>
+        ) : (
+          <div>
+            <button onClick={resetClassification} className="bg-slate-200 text-slate-800 px-5 py-2 rounded-xl font-bold">
+              إعادة المحاولة
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-// ------------------------- المكون الرئيسي (تبويب الاختبار + الأنشطة) -------------------------
+// ------------------------- المكون الرئيسي (الاختبار + الأنشطة) -------------------------
 export default function QuizPage() {
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [score, setScore] = useState(0);
+  const [userAnswers, setUserAnswers] = useState({});
   const [showScore, setShowScore] = useState(false);
-  const [userAnswers, setUserAnswers] = useState([]);
+  const [score, setScore] = useState(0);
   const [showReview, setShowReview] = useState(false);
   const [activeTab, setActiveTab] = useState("quiz");
 
-  const handleAnswer = (selected) => {
-    setUserAnswers([...userAnswers, selected]);
-    if (selected === quizQuestions[currentQuestion].answer) {
-      setScore(score + 1);
-    }
-    const next = currentQuestion + 1;
-    if (next < quizQuestions.length) {
-      setCurrentQuestion(next);
-    } else {
-      setShowScore(true);
-    }
+  const handleOptionChange = (questionId, selected) => {
+    if (showScore) return;
+    setUserAnswers({ ...userAnswers, [questionId]: selected });
+  };
+
+  const handleSubmit = () => {
+    let correct = 0;
+    quizQuestions.forEach((q) => {
+      if (userAnswers[q.id] === q.answer) correct++;
+    });
+    setScore(correct);
+    setShowScore(true);
   };
 
   const restartQuiz = () => {
-    setCurrentQuestion(0);
-    setScore(0);
+    setUserAnswers({});
     setShowScore(false);
-    setUserAnswers([]);
     setShowReview(false);
   };
 
@@ -354,45 +352,104 @@ export default function QuizPage() {
 
         <div className="p-6 md:p-8">
           {activeTab === "quiz" ? (
-            /* الاختبار (نفس الكود القديم) */
             <>
-              {showScore && !showReview ? (
-                <div className="text-center">
-                  <h2 className="text-3xl font-bold text-blue-900 mb-4">انتهى الاختبار! 🎉</h2>
-                  <p className="text-xl mb-6">لقد حصلت على <span className="text-blue-600 font-bold">{score}</span> من {quizQuestions.length}</p>
-                  <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-                    <button onClick={restartQuiz} className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700">إعادة المحاولة 🔄</button>
-                    <button onClick={() => setShowReview(true)} className="bg-green-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-green-700">كشف الإجابات ✅</button>
-                  </div>
-                </div>
-              ) : showReview ? (
+              {!showScore && !showReview && (
                 <div>
-                  <h2 className="text-2xl font-bold text-blue-900 mb-6 border-b pb-4">مراجعة الإجابات</h2>
-                  <div className="space-y-6 max-h-[60vh] overflow-y-auto pl-2">
-                    {quizQuestions.map((q, i) => (
-                      <div key={i} className={`p-4 rounded-xl border-2 ${userAnswers[i] === q.answer ? 'border-green-100 bg-green-50' : 'border-red-100 bg-red-50'}`}>
-                        <p className="font-bold text-slate-800 mb-2">{i+1}. {q.question}</p>
-                        <p className="text-sm">إجابتك: <span className={userAnswers[i] === q.answer ? 'text-green-600 font-bold' : 'text-red-600 font-bold'}>{userAnswers[i]}</span></p>
-                        {userAnswers[i] !== q.answer && <p className="text-sm text-green-600">الإجابة الصحيحة: <b>{q.answer}</b></p>}
+                  <h2 className="text-2xl font-bold text-blue-900 mb-8">أجب عن جميع الأسئلة التالية</h2>
+                  <div className="space-y-8">
+                    {quizQuestions.map((q, idx) => (
+                      <div key={q.id} className="border-b pb-6 last:border-0">
+                        <p className="font-semibold text-slate-800 mb-3">
+                          {idx + 1}. {q.question}
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {q.options.map((opt, i) => (
+                            <label
+                              key={i}
+                              className={`flex items-center gap-2 p-3 rounded-xl border-2 transition cursor-pointer ${
+                                userAnswers[q.id] === opt
+                                  ? "border-blue-600 bg-blue-50"
+                                  : "border-slate-200 hover:border-blue-300"
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name={`question-${q.id}`}
+                                value={opt}
+                                checked={userAnswers[q.id] === opt}
+                                onChange={() => handleOptionChange(q.id, opt)}
+                                className="w-4 h-4 text-blue-600"
+                              />
+                              <span>{opt}</span>
+                            </label>
+                          ))}
+                        </div>
                       </div>
                     ))}
                   </div>
-                  <button onClick={restartQuiz} className="w-full mt-8 bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700">إعادة الاختبار من جديد</button>
+                  <button
+                    onClick={handleSubmit}
+                    disabled={Object.keys(userAnswers).length < quizQuestions.length}
+                    className="w-full mt-8 bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 disabled:opacity-50 transition"
+                  >
+                    تصحيح الإجابات ✅
+                  </button>
                 </div>
-              ) : (
+              )}
+
+              {showScore && !showReview && (
+                <div className="text-center">
+                  <h2 className="text-3xl font-bold text-blue-900 mb-4">انتهى الاختبار! 🎉</h2>
+                  <p className="text-xl mb-6">
+                    لقد حصلت على <span className="text-blue-600 font-bold">{score}</span> من {quizQuestions.length}
+                  </p>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+                    <button onClick={restartQuiz} className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700">
+                      إعادة المحاولة 🔄
+                    </button>
+                    <button onClick={() => setShowReview(true)} className="bg-green-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-green-700">
+                      كشف الإجابات ✅
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {showReview && (
                 <div>
-                  <div className="flex justify-between items-center mb-8 border-b pb-4">
-                    <span className="text-blue-600 font-bold text-lg">السؤال {currentQuestion+1} / {quizQuestions.length}</span>
-                    <div className="h-2 w-32 bg-slate-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-blue-600 transition-all duration-300" style={{ width: `${((currentQuestion+1)/quizQuestions.length)*100}%` }}></div>
-                    </div>
+                  <h2 className="text-2xl font-bold text-blue-900 mb-6 border-b pb-4">مراجعة الإجابات</h2>
+                  <div className="space-y-6 max-h-[60vh] overflow-y-auto pl-2">
+                    {quizQuestions.map((q, i) => {
+                      const userAnswer = userAnswers[q.id];
+                      const isCorrect = userAnswer === q.answer;
+                      return (
+                        <div
+                          key={q.id}
+                          className={`p-4 rounded-xl border-2 ${isCorrect ? "border-green-100 bg-green-50" : "border-red-100 bg-red-50"}`}
+                        >
+                          <p className="font-bold text-slate-800 mb-2">
+                            {i + 1}. {q.question}
+                          </p>
+                          <p className="text-sm">
+                            إجابتك:{" "}
+                            <span className={isCorrect ? "text-green-600 font-bold" : "text-red-600 font-bold"}>
+                              {userAnswer || "لم تجب"}
+                            </span>
+                          </p>
+                          {!isCorrect && (
+                            <p className="text-sm text-green-600">
+                              الإجابة الصحيحة: <b>{q.answer}</b>
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-800 mb-8 leading-relaxed">{quizQuestions[currentQuestion].question}</h2>
-                  <div className="grid grid-cols-1 gap-4">
-                    {quizQuestions[currentQuestion].options.map((opt, i) => (
-                      <button key={i} onClick={() => handleAnswer(opt)} className="w-full text-right p-5 rounded-2xl border-2 border-slate-100 hover:border-blue-500 hover:bg-blue-50 transition-all font-semibold text-slate-700 shadow-sm">{opt}</button>
-                    ))}
-                  </div>
+                  <button
+                    onClick={restartQuiz}
+                    className="w-full mt-8 bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700"
+                  >
+                    إعادة الاختبار من جديد
+                  </button>
                 </div>
               )}
             </>

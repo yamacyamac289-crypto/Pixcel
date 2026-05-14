@@ -31,13 +31,6 @@ const units = [
   },
   { 
     id: 5, 
-    title: "اختبارات", 
-    path: "/unit5/lesson1", 
-    color: "bg-cyan-500",
-    image: "/diagram-document-with-clock-clock-it_1230457-30107.avif"
-  },
-  { 
-    id: 6, 
     title: "دورات عامة", 
     path: "/unit6/lesson1", 
     color: "bg-violet-500",

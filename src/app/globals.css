@@ -1,19 +1,43 @@
-/* هذا السطر سيقوم بتحميل Tailwind مباشرة من الإنترنت كحل طوارئ ليعيد التصميم فوراً */
+/* تحميل Tailwind */
 @import url('https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css');
 
 :root {
-  --primary: #0044ff;
+  --primary: #1e3a8a; /* Blue-900 */
 }
 
 body {
-  direction: rtl; /* دعم اللغة العربية */
+  direction: rtl;
   text-align: right;
-  background-color: #f8fafc;
-  font-family: system-ui, -apple-system, sans-serif;
-  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* تنسيقات ثابتة لضمان عمل الهيدر والفوتر */
-header { background-color: var(--primary); color: rgb(66, 164, 225); padding: 1rem; }
-main { padding: 2rem; min-height: 80vh; }
-footer { background-color: #22386b; color: #ebf0f8; padding: 1.5rem; text-align: center; }
+/* تحسينات الدارك مود */
+body.dark {
+  background-color: #020617; /* لون كحلي غامق جداً */
+  color: #f8fafc;
+}
+
+/* تنسيق الكروت في الدارك مود */
+body.dark .bg-white {
+  background-color: #011647 !important; /* لون Slate-900 */
+  border-color: #1e293b !important;
+}
+
+body.dark .text-slate-800, 
+body.dark .text-slate-700 {
+  color: #f1f5f9 !important;
+}
+
+body.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+/* تنسيق الزر داخل الصفحات في الدارك مود */
+body.dark .bg-blue-600 {
+  background-color: #3b82f6 !important; /* أزرق أفتح قليلاً ليبرز في الظلام */
+}
+
+/* لضمان ثبات الهيدر */
+header {
+  backdrop-filter: blur(8px);
+}
